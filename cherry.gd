@@ -1,0 +1,9 @@
+extends Area2D
+
+
+func _on_body_entered(body):
+	if body.name == "Player":
+		print("Player entered area")
+		var tween = get_tree().create_tween()
+		tween.tween_property(self, "position", position - Vector2(0, 25), 0.3)
+		tween.tween_callback(Callable(self, "queue_free"))  # Corrected syntax

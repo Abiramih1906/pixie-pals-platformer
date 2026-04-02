@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://dytvi1moc5f2b"]
+
+[ext_resource type="Script" path="res://parallax_background.gd" id="1_vbqi3"]
+[ext_resource type="Texture2D" uid="uid://b7ulo835aweow" path="res://environment/Background/pixel-art-animation-background-snow-capped-mountains-fir-tree-forest-green-grass-animated-bit-landscape-moving-clouds-304682694.jpg.webp" id="2_c0jui"]
+
+[node name="ParallaxBackground" type="ParallaxBackground"]
+script = ExtResource("1_vbqi3")
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="."]
+motion_mirroring = Vector2(1125, 0)
+
+[node name="Pixel-art-animation-background-snow-capped-mountains-fir-tree-forest-green-grass-animated-bit-landscape-moving-clouds-304682694_jpg" type="Sprite2D" parent="ParallaxLayer"]
+position = Vector2(576, 328.5)
+scale = Vector2(1.415, 1.44667)
+texture = ExtResource("2_c0jui")

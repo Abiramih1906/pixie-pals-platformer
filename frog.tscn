@@ -1,0 +1,72 @@
+[gd_scene load_steps=13 format=3 uid="uid://6dpa0wkookwt"]
+
+[ext_resource type="Texture2D" uid="uid://dsseu48qh0ra4" path="res://environment/enemy-death/idle/frog-idle-1.png" id="1_21mns"]
+[ext_resource type="Texture2D" uid="uid://bv22t7e1up3us" path="res://environment/enemy-death/idle/frog-idle-2.png" id="2_g7ogp"]
+[ext_resource type="Texture2D" uid="uid://xr40swrrmbqm" path="res://environment/enemy-death/idle/frog-idle-3.png" id="3_02alm"]
+[ext_resource type="Texture2D" uid="uid://ddihw83a4gtcl" path="res://environment/enemy-death/idle/frog-idle-4.png" id="4_prki8"]
+[ext_resource type="Texture2D" uid="uid://b4giuf5i4mjw0" path="res://environment/enemy-death/enemy-death-1.png" id="5_xados"]
+[ext_resource type="Texture2D" uid="uid://cdayq72trmvtk" path="res://environment/enemy-death/enemy-death-2.png" id="6_kpjkb"]
+[ext_resource type="Texture2D" uid="uid://csral0c1mpfuv" path="res://environment/enemy-death/enemy-death-3.png" id="7_acw8u"]
+[ext_resource type="Texture2D" uid="uid://ht18d56gox77" path="res://environment/enemy-death/enemy-death-4.png" id="8_gy3av"]
+[ext_resource type="Texture2D" uid="uid://brm3hyal4bixt" path="res://environment/enemy-death/enemy-death-5.png" id="9_8bfk3"]
+[ext_resource type="Texture2D" uid="uid://decp7gy0gmpu5" path="res://environment/enemy-death/enemy-death-6.png" id="10_c2dm1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2nxnl"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b2u4r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_21mns")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_xados")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_kpjkb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_acw8u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_gy3av")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_8bfk3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_c2dm1")
+}],
+"loop": true,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_21mns")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_g7ogp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_02alm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_prki8")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="frog" type="Area2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_2nxnl")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(2, -2)
+sprite_frames = SubResource("SpriteFrames_b2u4r")
+animation = &"death"
+autoplay = "idle"
+frame_progress = 0.62939

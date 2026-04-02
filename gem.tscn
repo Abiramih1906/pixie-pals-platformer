@@ -1,0 +1,45 @@
+[gd_scene load_steps=9 format=3 uid="uid://d1cckrkm2gxjp"]
+
+[ext_resource type="Script" path="res://gem.gd" id="1_khkvt"]
+[ext_resource type="Texture2D" uid="uid://blystoge54upa" path="res://gem/gem-1.png" id="1_lowww"]
+[ext_resource type="Texture2D" uid="uid://bg88xrpmyxjqw" path="res://gem/gem-2.png" id="2_whn7a"]
+[ext_resource type="Texture2D" uid="uid://bagpsrjporktk" path="res://gem/gem-3.png" id="3_wrikn"]
+[ext_resource type="Texture2D" uid="uid://d36s6htlyj4e0" path="res://gem/gem-4.png" id="4_o8m0x"]
+[ext_resource type="Texture2D" uid="uid://cda1igobvquf8" path="res://gem/gem-5.png" id="5_p44kp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bpt4d"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iqj3n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_lowww")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_whn7a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_wrikn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_o8m0x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_p44kp")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="gem" type="Area2D"]
+script = ExtResource("1_khkvt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_bpt4d")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CollisionShape2D"]
+sprite_frames = SubResource("SpriteFrames_iqj3n")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.865713

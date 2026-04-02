@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://buhg38t2hwnyc"]
+
+[ext_resource type="Texture2D" uid="uid://c7xnpq1c88vfg" path="res://environment/Background/back.png" id="1_gnim8"]
+[ext_resource type="Script" path="res://parallax_background.gd" id="1_vbqi3"]
+
+[node name="ParallaxBackground" type="ParallaxBackground"]
+script = ExtResource("1_vbqi3")
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="."]
+motion_mirroring = Vector2(1175, 0)
+
+[node name="Back" type="Sprite2D" parent="ParallaxLayer"]
+position = Vector2(584, 335)
+scale = Vector2(3.08333, 2.83333)
+texture = ExtResource("1_gnim8")

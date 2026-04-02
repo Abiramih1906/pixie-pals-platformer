@@ -1,0 +1,60 @@
+[gd_scene load_steps=11 format=3 uid="uid://tprko2bo7cqj"]
+
+[ext_resource type="Texture2D" uid="uid://dp8tx36vdemo7" path="res://cherry/cherry-1.png" id="1_cuvox"]
+[ext_resource type="Script" path="res://cherry.gd" id="1_lv1kx"]
+[ext_resource type="Texture2D" uid="uid://cy4vlmc4or3gg" path="res://cherry/cherry-2.png" id="2_j4uay"]
+[ext_resource type="Texture2D" uid="uid://cbt435q3aoosq" path="res://cherry/cherry-3.png" id="3_8ojqs"]
+[ext_resource type="Texture2D" uid="uid://3kjaieyh8ac0" path="res://cherry/cherry-4.png" id="4_ixanq"]
+[ext_resource type="Texture2D" uid="uid://pix0w0qu56w" path="res://cherry/cherry-5.png" id="5_ik2if"]
+[ext_resource type="Texture2D" uid="uid://bk30vbgl5txp5" path="res://cherry/cherry-6.png" id="6_x700y"]
+[ext_resource type="Texture2D" uid="uid://dkqqw67htsftl" path="res://cherry/cherry-7.png" id="7_ne756"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_icsfu"]
+radius = 8.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oi06y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_cuvox")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_j4uay")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_8ojqs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ixanq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ik2if")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_x700y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ne756")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="cherry" type="Area2D"]
+script = ExtResource("1_lv1kx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2, 0)
+shape = SubResource("CircleShape2D_icsfu")
+metadata/_edit_lock_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, 0)
+sprite_frames = SubResource("SpriteFrames_oi06y")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.735919
+metadata/_edit_lock_ = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
