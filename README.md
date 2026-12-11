@@ -59,6 +59,7 @@ pixie-pals-platformer/
 
 ---
 
-## License
+## Copyright & License
 
-See [LICENSE](./LICENSE).
+Copyright (c) 2026 Abirami Hariharan (`Abiramih1906`). **All rights reserved.**  
+Publicly visible for portfolio and demonstration purposes only — see [LICENSE](./LICENSE).
