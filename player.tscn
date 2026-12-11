@@ -1,0 +1,293 @@
+[gd_scene load_steps=26 format=3 uid="uid://d2idiu0twab8u"]
+
+[ext_resource type="Script" path="res://player.gd" id="1_1iqyf"]
+[ext_resource type="Texture2D" uid="uid://ccf303ggquwk1" path="res://player/idle/player-idle-1.png" id="2_l4nxu"]
+[ext_resource type="Texture2D" uid="uid://e0da11ffix38" path="res://player/climb/player-climb-1.png" id="2_vtgwa"]
+[ext_resource type="Texture2D" uid="uid://b77ux3amiy1dy" path="res://player/idle/player-idle-2.png" id="3_bkwdh"]
+[ext_resource type="Texture2D" uid="uid://drodpkdarl6gb" path="res://player/climb/player-climb-2.png" id="3_jxffe"]
+[ext_resource type="Texture2D" uid="uid://xniq5qvtddf5" path="res://player/climb/player-climb-3.png" id="4_6dc0r"]
+[ext_resource type="Texture2D" uid="uid://c27pigqhekpfl" path="res://player/idle/player-idle-3.png" id="4_k4m5b"]
+[ext_resource type="Texture2D" uid="uid://ml5jqxd386u3" path="res://player/idle/player-idle-4.png" id="5_o1oik"]
+[ext_resource type="Texture2D" uid="uid://c2lfo5hk0oa7v" path="res://player/jump/player-jump-1.png" id="6_b8vfq"]
+[ext_resource type="Texture2D" uid="uid://dqs4jy57vbk4l" path="res://player/jump/player-jump-2.png" id="7_cr6jq"]
+[ext_resource type="Texture2D" uid="uid://dfl6b8rwdvmhy" path="res://player/run/player-run-1.png" id="8_r7gtd"]
+[ext_resource type="Texture2D" uid="uid://bgwooib0uwdwa" path="res://player/run/player-run-2.png" id="9_q0jw1"]
+[ext_resource type="Texture2D" uid="uid://bwwawopm5ivlj" path="res://player/run/player-run-3.png" id="10_c5p6w"]
+[ext_resource type="Texture2D" uid="uid://dxh10staublxb" path="res://player/run/player-run-4.png" id="11_mbgp0"]
+[ext_resource type="Texture2D" uid="uid://cgreyg033pvdi" path="res://player/run/player-run-5.png" id="12_l583v"]
+[ext_resource type="Texture2D" uid="uid://gh803vgb2hy0" path="res://player/run/player-run-6.png" id="13_xthv5"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ves34"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_caxdn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_vtgwa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_jxffe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6dc0r")
+}],
+"loop": true,
+"name": &"climb",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_l4nxu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_bkwdh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_k4m5b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_o1oik")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_b8vfq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_cr6jq")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_r7gtd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_q0jw1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_c5p6w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_mbgp0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_l583v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_xthv5")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_l3l6n"]
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"climb"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="Animation" id="Animation_jsf3p"]
+resource_name = "climb"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"climb"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="Animation" id="Animation_3m0f0"]
+resource_name = "fall"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"jump"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_freyq"]
+resource_name = "idle"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_dyk6t"]
+resource_name = "jump"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"jump"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_c5ult"]
+resource_name = "run"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"run"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1wsrv"]
+_data = {
+"RESET": SubResource("Animation_l3l6n"),
+"climb": SubResource("Animation_jsf3p"),
+"fall": SubResource("Animation_3m0f0"),
+"idle": SubResource("Animation_freyq"),
+"jump": SubResource("Animation_dyk6t"),
+"run": SubResource("Animation_c5ult")
+}
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_1iqyf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_ves34")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0.999999, -3.75)
+scale = Vector2(0.787879, 1.04688)
+sprite_frames = SubResource("SpriteFrames_caxdn")
+animation = &"climb"
+flip_h = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(584, 304)
+limit_left = 0
+limit_top = 0
+limit_right = 1152
+limit_bottom = 640
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_1wsrv")
+}
+autoplay = "idle"
